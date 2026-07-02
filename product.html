@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Товар — REDLINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300 bg-black/90 backdrop-blur">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link">Парфюм</a>
+      <a href="contact.html" class="nav-link">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="cart.html" class="relative" data-cursor-grow data-cart-open>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="contact.html" class="font-display text-4xl">Контакты</a>
+</div>
+
+<!-- ============ BREADCRUMB ============ -->
+<div class="pt-28 px-6 md:px-14 max-w-[1440px] mx-auto font-mono text-[11px] uppercase tracking-widest2 text-paper/40">
+  <a href="index.html" class="hover:text-paper transition">Главная</a> /
+  <a href="shop.html" class="hover:text-paper transition">Каталог</a> /
+  <span id="crumb-name" class="text-paper/70"></span>
+</div>
+
+<!-- ============ PRODUCT ============ -->
+<section class="px-6 md:px-14 py-12 max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-14">
+
+  <!-- gallery -->
+  <div>
+    <div class="relative aspect-[4/5] overflow-hidden mb-4">
+      <img id="main-img" src="" alt="" class="w-full h-full object-cover">
+      <span id="p-badge" class="badge absolute top-5 left-5 hidden"></span>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <button class="thumb-btn aspect-[4/5] overflow-hidden opacity-100" data-idx="0"><img id="thumb-0" src="" class="w-full h-full object-cover"></button>
+      <button class="thumb-btn aspect-[4/5] overflow-hidden opacity-60 hover:opacity-100 transition" data-idx="1"><img id="thumb-1" src="" class="w-full h-full object-cover"></button>
+    </div>
+  </div>
+
+  <!-- info -->
+  <div class="lg:pt-4">
+    <span id="p-line" class="eyebrow mb-6"></span>
+    <h1 id="p-name" class="font-display text-6xl mb-4"></h1>
+    <div id="p-price" class="font-mono text-2xl text-redbright mb-8"></div>
+    <p id="p-desc" class="text-paper/70 leading-relaxed mb-10 max-w-lg"></p>
+
+    <div class="flex items-center gap-6 mb-10">
+      <div class="flex items-center border border-line">
+        <button id="qty-minus" class="w-11 h-11 font-mono hover:text-redbright transition">−</button>
+        <span id="qty-val" class="w-10 text-center font-mono">1</span>
+        <button id="qty-plus" class="w-11 h-11 font-mono hover:text-redbright transition">+</button>
+      </div>
+      <button id="add-btn" class="btn btn-solid flex-1">Добавить в корзину</button>
+    </div>
+
+    <!-- accordion -->
+    <div class="border-t border-line">
+      <div class="acc-item open border-b border-line">
+        <button data-acc-head class="w-full flex justify-between items-center py-5 text-left font-mono text-[12px] uppercase tracking-widest2">
+          Состав и свойства <span class="acc-icon font-display text-lg">+</span>
+        </button>
+        <div class="acc-panel">
+          <ul id="p-notes" class="pb-5 space-y-2 text-sm text-paper/60"></ul>
+        </div>
+      </div>
+      <div class="acc-item border-b border-line">
+        <button data-acc-head class="w-full flex justify-between items-center py-5 text-left font-mono text-[12px] uppercase tracking-widest2">
+          Доставка и оплата <span class="acc-icon font-display text-lg">+</span>
+        </button>
+        <div class="acc-panel">
+          <p class="pb-5 text-sm text-paper/60 leading-relaxed">Доставка по Ташкенту — 1 день, по Узбекистану — 2–4 дня. Оплата картой Payme, Click или наличными курьеру.</p>
+        </div>
+      </div>
+      <div class="acc-item border-b border-line">
+        <button data-acc-head class="w-full flex justify-between items-center py-5 text-left font-mono text-[12px] uppercase tracking-widest2">
+          Возврат <span class="acc-icon font-display text-lg">+</span>
+        </button>
+        <div class="acc-panel">
+          <p class="pb-5 text-sm text-paper/60 leading-relaxed">Возврат неиспользованного товара возможен в течение 14 дней с момента покупки при сохранении упаковки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELATED ============ -->
+<section class="px-6 md:px-14 pb-32 max-w-[1440px] mx-auto">
+  <span class="eyebrow mb-8 block">Продолжите линию</span>
+  <div id="related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-20 pb-10 bg-blacksoft border-t border-line">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+    <span class="font-mono text-[11px] text-paper/40 uppercase tracking-widest2">© 2026 REDLINE. Все права защищены.</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || REDLINE_PRODUCTS[0].id;
+  const product = REDLINE_PRODUCTS.find(p => p.id === id) || REDLINE_PRODUCTS[0];
+  if(product.category === 'parfum'){
+    location.replace('perfume.html?id=' + product.id);
+  }
+  let qty = 1;
+
+  function render(){
+    document.getElementById('page-title').textContent = `${product.name} — REDLINE`;
+    document.getElementById('crumb-name').textContent = product.name;
+    document.getElementById('main-img').src = product.img;
+    document.getElementById('main-img').alt = product.name;
+    document.getElementById('thumb-0').src = product.img;
+    document.getElementById('thumb-1').src = product.img2;
+    document.getElementById('p-line').textContent = product.line;
+    document.getElementById('p-name').textContent = product.name;
+    document.getElementById('p-price').textContent = formatSum(product.price) + (product.oldPrice ? '  ' : '');
+    if(product.oldPrice){
+      document.getElementById('p-price').innerHTML = `${formatSum(product.price)} <span class="text-paper/30 line-through text-base ml-2">${formatSum(product.oldPrice)}</span>`;
+    }
+    document.getElementById('p-desc').textContent = product.desc;
+    document.getElementById('p-notes').innerHTML = product.notes.map(n => `<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-redbright inline-block"></span>${n}</li>`).join('');
+    if(product.badge){
+      const b = document.getElementById('p-badge');
+      b.textContent = product.badge; b.classList.remove('hidden');
+    }
+
+    const related = REDLINE_PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0,4);
+    const fillers = REDLINE_PRODUCTS.filter(p => p.category !== product.category).slice(0, 4 - related.length);
+    const relatedItems = [...related, ...fillers];
+    document.getElementById('related-grid').innerHTML = relatedItems.map(p => `
+      <a href="${productHref(p)}" class="product-card group">
+        <div class="img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <div class="quick-add" data-add-to-cart="${p.id}" onclick="event.preventDefault(); event.stopPropagation();">+ В корзину</div>
+        </div>
+        <div class="p-4 text-paper">
+          <div class="font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-1">${p.line}</div>
+          <div class="font-display text-lg mb-1">${p.name}</div>
+          <div class="font-mono text-sm text-redbright">${formatSum(p.price)}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+  render();
+
+  document.getElementById('thumb-0').closest('.thumb-btn').addEventListener('click', () => document.getElementById('main-img').src = product.img);
+  document.getElementById('thumb-1').closest('.thumb-btn').addEventListener('click', () => document.getElementById('main-img').src = product.img2);
+
+  document.getElementById('qty-minus').addEventListener('click', () => { qty = Math.max(1, qty-1); document.getElementById('qty-val').textContent = qty; });
+  document.getElementById('qty-plus').addEventListener('click', () => { qty += 1; document.getElementById('qty-val').textContent = qty; });
+  document.getElementById('add-btn').addEventListener('click', () => {
+    Cart.add(product.id, qty);
+    showToast(`${product.name} × ${qty} добавлено в корзину`);
+    Cart.openDrawer();
+  });
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

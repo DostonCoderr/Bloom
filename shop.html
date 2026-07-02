@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог — REDLINE</title>
+<meta name="description" content="Каталог REDLINE: помады, сыворотки, парфюм и уход. Одна линия цвета для всех форматов красоты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+<div class="redline-wrap" id="redline-wrap" style="height:100%;">
+  <svg id="redline-svg" width="2" height="100%" viewBox="0 0 2 4000" preserveAspectRatio="none">
+    <path id="redline-path" d="M1,0 L1,4000"></path>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300 bg-black/90 backdrop-blur">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link text-redbright">Каталог</a>
+      <a href="about.html" class="nav-link">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link">Парфюм</a>
+      <a href="contact.html" class="nav-link">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="cart.html" class="relative" data-cursor-grow data-cart-open>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="contact.html" class="font-display text-4xl">Контакты</a>
+</div>
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="pt-40 pb-16 px-6 md:px-14 max-w-[1440px] mx-auto">
+  <span class="eyebrow mb-6 block reveal">Каталог</span>
+  <h1 class="font-display text-[13vw] sm:text-[7vw] lg:text-6xl leading-[0.95] reveal">Вся линия<br class="hidden md:block"> <span class="text-redbright">REDLINE</span></h1>
+  <p class="mt-6 max-w-lg text-paper/60 text-sm reveal">Каждый продукт проведён по одной линии: пигмент, формула, результат. Фильтруйте по назначению и находите свой оттенок.</p>
+</section>
+
+<!-- ============ FILTERS + GRID ============ -->
+<section class="px-6 md:px-14 pb-32 max-w-[1440px] mx-auto">
+  <div class="grid lg:grid-cols-[220px_1fr] gap-10">
+
+    <!-- filters -->
+    <aside class="reveal">
+      <div class="lg:sticky lg:top-32">
+        <h3 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-5">Категория</h3>
+        <div id="filter-cat" class="flex lg:flex-col gap-2 flex-wrap mb-10">
+          <button data-filter="all" class="filter-btn text-left font-display text-lg py-1.5 transition text-redbright">Все товары</button>
+          <button data-filter="lips" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Губы</button>
+          <button data-filter="face" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Лицо</button>
+          <button data-filter="skin" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Уход</button>
+          <button data-filter="hair" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Волосы</button>
+          <button data-filter="parfum" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Парфюм</button>
+          <button data-filter="men" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Для него</button>
+          <button data-filter="home" class="filter-btn text-left font-display text-lg py-1.5 transition text-paper/60 hover:text-paper">Ароматы дома</button>
+        </div>
+        <h3 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-5">Сортировка</h3>
+        <select id="sort-select" class="input-line font-mono text-xs uppercase tracking-widest2 bg-transparent">
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- grid -->
+    <div>
+      <div class="flex justify-between items-center mb-6 font-mono text-[11px] uppercase tracking-widest2 text-paper/50">
+        <span id="results-count">8 товаров</span>
+      </div>
+      <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-20 pb-10 bg-blacksoft border-t border-line">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+    <span class="font-mono text-[11px] text-paper/40 uppercase tracking-widest2">© 2026 REDLINE. Все права защищены.</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  let activeCat = params.get('cat') || 'all';
+  let activeSort = 'default';
+
+  function renderGrid(){
+    let items = REDLINE_PRODUCTS.filter(p => activeCat === 'all' || p.category === activeCat);
+    if(activeSort === 'asc') items = [...items].sort((a,b)=>a.price-b.price);
+    if(activeSort === 'desc') items = [...items].sort((a,b)=>b.price-a.price);
+
+    document.getElementById('results-count').textContent = `${items.length} товар${items.length===1?'':items.length<5?'а':'ов'}`;
+    document.getElementById('shop-grid').innerHTML = items.map(p => `
+      <a href="product.html?id=${p.id}" class="product-card group">
+        <div class="img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          ${p.badge ? `<span class="badge absolute top-3 left-3">${p.badge}</span>` : ''}
+          <div class="quick-add" data-add-to-cart="${p.id}" onclick="event.preventDefault(); event.stopPropagation();">+ В корзину</div>
+        </div>
+        <div class="p-4 text-paper">
+          <div class="font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-1">${p.line}</div>
+          <div class="font-display text-lg mb-1">${p.name}</div>
+          <div class="font-mono text-sm flex items-center gap-2">
+            <span class="text-redbright">${formatSum(p.price)}</span>
+            ${p.oldPrice ? `<span class="text-paper/30 line-through text-xs">${formatSum(p.oldPrice)}</span>` : ''}
+          </div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('text-redbright'));
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.add('text-paper/60'));
+      btn.classList.add('text-redbright');
+      btn.classList.remove('text-paper/60');
+      renderGrid();
+    });
+  });
+  document.getElementById('sort-select').addEventListener('change', (e) => {
+    activeSort = e.target.value;
+    renderGrid();
+  });
+
+  // preselect category button from URL
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector(`.filter-btn[data-filter="${activeCat}"]`);
+    if(btn){
+      document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('text-redbright'); b.classList.add('text-paper/60'); });
+      btn.classList.add('text-redbright'); btn.classList.remove('text-paper/60');
+    }
+    renderGrid();
+  });
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

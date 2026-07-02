@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDLINE — Дом декоративной и уходовой косметики</title>
+<meta name="description" content="REDLINE — люксовая косметика на грани дерзости и точности. Помады, сыворотки и парфюм, объединённые одной линией цвета.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+<div class="redline-wrap" id="redline-wrap" style="height:100%;">
+  <svg id="redline-svg" width="2" height="100%" viewBox="0 0 2 6000" preserveAspectRatio="none">
+    <path id="redline-path" d="M1,0 L1,6000"></path>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link">Парфюм</a>
+      <a href="contact.html" class="nav-link">Контакты</a>
+      <a href="gallery.html" class="nav-link">Галерея</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="shop.html" class="hidden md:inline-flex nav-link font-mono text-[11px] tracking-[.2em] uppercase">Поиск</a>
+      <a href="cart.html" class="relative" data-cursor-grow data-cart-open>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="contact.html" class="font-display text-4xl">Контакты</a>
+  <a href="gallery.html" class="font-display text-4xl">Галерея</a>
+</div>
+
+<!-- ============ HERO SWIPER ============ -->
+<section class="relative h-screen min-h-[640px] overflow-hidden">
+  <div class="swiper h-full" id="hero-swiper">
+    <div class="swiper-wrapper h-full">
+
+      <!-- slide 1 — video -->
+      <div class="swiper-slide h-full relative">
+        <div class="hero-video-wrap">
+          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1600&auto=format&fit=crop">
+            <source src="https://cdn.pixabay.com/video/2023/09/15/180744-864967890_large.mp4" type="video/mp4">
+          </video>
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="relative z-10 h-full flex flex-col justify-center px-6 md:px-14 max-w-2xl pt-20">
+          <span class="eyebrow mb-6">Коллекция 2026 / Bold &amp; Bare</span>
+          <h1 class="hero-title text-[15vw] sm:text-[8vw] lg:text-[5.4vw] uppercase">
+            <span class="block overflow-hidden"><span data-split class="block">Один</span></span>
+            <span class="block overflow-hidden"><span data-split class="block">оттенок.</span></span>
+            <span class="block overflow-hidden"><span data-split class="block text-redbright">Ноль</span></span>
+            <span class="block overflow-hidden"><span data-split class="block">компромиссов.</span></span>
+          </h1>
+          <p class="mt-8 max-w-md text-paper/75 text-[15px] leading-relaxed reveal">
+            REDLINE — это одна линия цвета, проведённая через макияж, уход и парфюмерию.
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-5 reveal">
+            <a href="shop.html" class="btn btn-solid">Смотреть каталог</a>
+            <a href="#manifesto" class="btn btn-light">Наш манифест</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- slide 2 — parfum -->
+      <div class="swiper-slide h-full relative">
+        <div class="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1800&auto=format&fit=crop" class="w-full h-full object-cover kenburns" alt="Noir Ember">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="relative z-10 h-full flex flex-col justify-center px-6 md:px-14 max-w-2xl pt-20">
+          <span class="eyebrow mb-6">Ограниченная серия · 500 флаконов</span>
+          <h1 class="hero-title text-[13vw] sm:text-[7vw] lg:text-[5vw] uppercase">Noir<br><span class="text-redbright">Ember</span></h1>
+          <p class="mt-8 max-w-md text-paper/75 text-[15px] leading-relaxed">Дымный уд, чёрная смородина и тлеющий сандал — аромат, скроенный по линии REDLINE.</p>
+          <div class="mt-10">
+            <a href="perfume.html?id=pf-03" class="btn btn-solid">Открыть аромат — 890 000 сум</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- slide 3 — skincare -->
+      <div class="swiper-slide h-full relative">
+        <div class="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1800&auto=format&fit=crop" class="w-full h-full object-cover kenburns" alt="Ember Elixir">
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="relative z-10 h-full flex flex-col justify-center px-6 md:px-14 max-w-2xl pt-20">
+          <span class="eyebrow mb-6">Уход / Новинка</span>
+          <h1 class="hero-title text-[13vw] sm:text-[7vw] lg:text-[5vw] uppercase">Ember<br><span class="text-redbright">Elixir</span></h1>
+          <p class="mt-8 max-w-md text-paper/75 text-[15px] leading-relaxed">Концентрат граната и ретинола — плотность и внутреннее свечение кожи за 14 ночей.</p>
+          <div class="mt-10">
+            <a href="product.html?id=sr-02" class="btn btn-solid">Открыть сыворотку — 412 000 сум</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+  <button class="mute-btn" id="hero-mute" aria-label="Звук">
+    <svg id="mute-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+  </button>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="border-y border-line py-5 overflow-hidden bg-blacksoft">
+  <div class="marquee-track font-display text-3xl md:text-5xl uppercase text-paper/15">
+    <span>Redline</span><span class="text-redbright/40">—</span><span>Bold By Design</span><span class="text-redbright/40">—</span><span>Redline</span><span class="text-redbright/40">—</span><span>Bold By Design</span><span class="text-redbright/40">—</span>
+    <span>Redline</span><span class="text-redbright/40">—</span><span>Bold By Design</span><span class="text-redbright/40">—</span><span>Redline</span><span class="text-redbright/40">—</span><span>Bold By Design</span><span class="text-redbright/40">—</span>
+  </div>
+</div>
+
+<!-- ============ CATEGORY SWIPER ============ -->
+<section class="py-24 md:py-32 px-6 md:px-14 max-w-[1440px] mx-auto">
+  <div class="flex items-end justify-between mb-10 reveal">
+    <div>
+      <span class="eyebrow mb-4">Навигация по линии</span>
+      <h2 class="font-display text-4xl md:text-6xl">Каждой цели — свой оттенок</h2>
+    </div>
+  </div>
+  <div class="swiper" id="cat-swiper">
+    <div class="swiper-wrapper" id="cat-wrapper"></div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section id="manifesto" class="relative py-20 md:py-32 px-6 md:px-14 max-w-[1440px] mx-auto">
+  <div class="relative flex justify-center mb-6">
+    <div class="redline-node"></div>
+  </div>
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4 reveal">
+      <span class="eyebrow">Манифест</span>
+    </div>
+    <div class="lg:col-span-8 reveal">
+      <p class="font-display text-[7vw] sm:text-[4vw] lg:text-[2.6vw] leading-[1.15]">
+        Красота не спрашивает разрешения. Она проводит линию — и по одну её сторону остаётся всё лишнее.
+        REDLINE делает косметику, которая не смягчает черты, а <span class="text-redbright">проявляет</span> их.
+      </p>
+      <div class="mt-12 grid sm:grid-cols-3 gap-8 font-mono text-[12px] uppercase tracking-widest2 text-paper/50">
+        <div class="border-t border-line pt-4">
+          <div class="text-paper text-2xl font-display normal-case tracking-normal mb-1">96%</div>
+          натуральных пигментов
+        </div>
+        <div class="border-t border-line pt-4">
+          <div class="text-paper text-2xl font-display normal-case tracking-normal mb-1">0</div>
+          тестов на животных
+        </div>
+        <div class="border-t border-line pt-4">
+          <div class="text-paper text-2xl font-display normal-case tracking-normal mb-1">120+</div>
+          формул в линейке
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ 04 · BESTSELLERS SWIPER ============
+<section class="px-6 md:px-14 pb-24 md:pb-32 max-w-[1440px] mx-auto">
+  <div class="flex items-end justify-between mb-10 reveal">
+    <div>
+      <span class="eyebrow mb-4 block">Бестселлеры</span>
+      <h2 class="font-display text-4xl md:text-6xl">Не спрашивают<br>разрешения</h2>
+    </div>
+  </div>
+  <div class="swiper" id="best-swiper">
+    <div id="best-wrapper" class="swiper-wrapper"></div>
+  </div>
+  <div class="flex gap-3 mt-8 justify-center md:hidden">
+    <div class="swiper-pagination !static"></div>
+  </div>
+</section> -->
+ 
+
+ 
+
+ 
+<!-- ============ 07 · NEW ARRIVALS ============ -->
+<!-- <section class="px-6 md:px-14 py-24 md:py-32 max-w-[1440px] mx-auto">
+  <div class="flex items-end justify-between mb-12 reveal">
+    <div>
+      <span class="eyebrow mb-4 block">Новинки</span>
+      <h2 class="font-display text-4xl md:text-6xl">Свежая партия</h2>
+    </div>
+    <a href="shop.html" class="hidden md:inline-flex btn btn-light">Все новинки</a>
+  </div>
+  <div id="new-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+</section> -->
+ 
+<!-- ============ 08 · DIAGONAL DIVIDER ============ -->
+<div class="slash-divider">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <polygon points="0,140 1440,0 1440,140" fill="#f6f3ee"></polygon>
+    <polygon points="0,140 1440,0 0,0" fill="#0a0908"></polygon>
+  </svg>
+</div>
+ 
+<!-- ============ 09 · EDITORIAL SPLIT (light section) ============ -->
+<section class="bg-paper text-black py-24 md:py-32 px-6 md:px-14">
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5 reveal order-2 lg:order-1">
+      <span class="eyebrow mb-6 block" style="color:var(--red);">Лаборатория</span>
+      <h2 class="font-display text-4xl md:text-5xl mb-6 leading-[1.05]">Три года ради<br>одного оттенка алого</h2>
+      <p class="text-black/60 leading-relaxed max-w-md mb-8">Химик-технолог Дилноза добивалась пигмента, который не выцветает и не тускнеет к вечеру. Сегодня он — основа для 120+ формул.</p>
+      <a href="about.html" class="btn btn-dark">История бренда</a>
+    </div>
+    <div class="lg:col-span-7 order-1 lg:order-2 reveal">
+      <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1400&auto=format&fit=crop" alt="Лаборатория REDLINE" class="w-full aspect-[16/10] object-cover">
+    </div>
+  </div>
+</section>
+ 
+
+
+
+<!-- ============ 05 · SIGNATURE PERFUME SPOTLIGHT ============ -->
+<section class="relative px-6 md:px-14 py-24 md:py-32 max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-14 items-center">
+  <div class="glow parallax-slow" style="width:420px;height:420px;top:-40px;left:-80px;opacity:.4;"></div>
+  <div class="reveal order-2 lg:order-1">
+    <span class="eyebrow mb-6 block">Подпись бренда</span>
+    <h2 class="font-display text-5xl md:text-6xl mb-6 leading-[0.95]">Noir Ember —<br>дымный уд<br><span class="text-redbright">в чёрном стекле</span></h2>
+    <p class="text-paper/65 leading-relaxed max-w-md mb-8">Чёрная смородина, дымный уд и тлеющий сандал. Флакон, который не спрашивает разрешения войти в комнату — лимитированная партия из ташкентской лаборатории.</p>
+    <a href="perfume.html?id=pf-03" class="btn btn-solid">Открыть флакон</a>
+  </div>
+  <a href="perfume.html?id=pf-03" class="order-1 lg:order-2 block relative aspect-[4/5] overflow-hidden reveal">
+    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="Noir Ember" class="w-full h-full object-cover" style="filter:grayscale(.1) contrast(1.05);">
+    <span class="badge absolute top-5 left-5">Лимит</span>
+  </a>
+</section>
+ 
+ 
+
+
+<!-- ============ DIAGONAL DIVIDER ============ -->
+<div class="slash-divider">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <polygon points="0,140 1440,0 1440,140" fill="#f6f3ee"></polygon>
+    <polygon points="0,140 1440,0 0,0" fill="#0a0908"></polygon>
+  </svg>
+</div>
+
+<!-- ============ BESTSELLERS SWIPER (light section) ============ -->
+<section class="bg-paper text-black py-24 md:py-32 px-6 md:px-14 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div class="reveal">
+        <span class="eyebrow mb-4">Хиты продаж</span>
+        <h2 class="font-display text-5xl md:text-7xl">Выбор редакции</h2>
+      </div>
+      <a href="shop.html" class="btn btn-dark reveal">Весь каталог</a>
+    </div>
+  </div>
+  <div class="max-w-[1440px] mx-auto">
+    <div class="swiper" id="best-swiper">
+      <div class="swiper-wrapper" id="bestsellers-grid"></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ============ CRAFT / RITUAL SECTION ============ -->
+<section class="relative py-28 md:py-40 px-6 md:px-14 overflow-hidden">
+  <div class="glow parallax-slow w-[600px] h-[600px] top-1/3 -right-56 opacity-50"></div>
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+    <div class="relative reveal order-2 lg:order-1">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Текстура пигмента REDLINE" class="w-full aspect-[4/5] object-cover grayscale-[0.1]">
+      <div class="absolute -bottom-6 -left-6 bg-red text-paper font-mono text-[11px] uppercase tracking-widest2 px-5 py-4 hidden md:block">
+        Лаборатория · Ташкент
+      </div>
+    </div>
+    <div class="order-1 lg:order-2">
+      <span class="eyebrow mb-6 reveal">Ритуал / 01—03</span>
+      <h2 class="font-display text-5xl md:text-6xl mb-10 reveal">Три шага<br>до линии</h2>
+      <div class="space-y-0">
+        <div class="border-t border-line py-6 reveal">
+          <div class="flex items-baseline gap-6">
+            <span class="font-mono text-redbright text-sm">01</span>
+            <div>
+              <h3 class="font-display text-2xl mb-2">Очистить</h3>
+              <p class="text-paper/60 text-sm max-w-md">Silk Line стирает лишнее, оставляя ровный, дышащий тон — основу для любого образа.</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-line py-6 reveal">
+          <div class="flex items-baseline gap-6">
+            <span class="font-mono text-redbright text-sm">02</span>
+            <div>
+              <h3 class="font-display text-2xl mb-2">Насытить</h3>
+              <p class="text-paper/60 text-sm max-w-md">Ember Elixir возвращает коже плотность и внутреннее свечение за 14 ночей регулярного ухода.</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-b border-line py-6 reveal">
+          <div class="flex items-baseline gap-6">
+            <span class="font-mono text-redbright text-sm">03</span>
+            <div>
+              <h3 class="font-display text-2xl mb-2">Провести линию</h3>
+              <p class="text-paper/60 text-sm max-w-md">Crimson Vow ставит финальную точку — плотный алый штрих, который держится весь день.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ 10 · STATS COUNTER ============ -->
+<section class="px-6 md:px-14 py-24 max-w-[1440px] mx-auto">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal">
+      <div class="font-display text-5xl md:text-6xl text-redbright counter" data-count="120">220</div>
+      <p class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mt-3">Формул</p>
+    </div>
+    <div class="reveal">
+      <div class="font-display text-5xl md:text-6xl text-redbright counter" data-count="2018">2018</div>
+      <p class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mt-3">Год основания</p>
+    </div>
+    <div class="reveal">
+      <div class="font-display text-5xl md:text-6xl text-redbright counter" data-count="42000">42,000</div>
+      <p class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mt-3">Довольных клиентов</p>
+    </div>
+    <div class="reveal">
+      <div class="font-display text-5xl md:text-6xl text-redbright counter" data-count="7">7</div>
+      <p class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mt-3">Направлений линии</p>
+    </div>
+  </div>
+</section>
+
+ 
+<!-- ============ 13 · MEN'S LINE BANNER ============ -->
+<section class="relative px-6 md:px-14 py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover parallax-slow" style="filter:grayscale(.3) brightness(.4);" alt="Для него">
+  </div>
+  <div class="relative z-10 max-w-[1440px] mx-auto reveal">
+    <span class="eyebrow mb-6 block">Для него</span>
+    <h2 class="font-display text-5xl md:text-7xl mb-8 max-w-xl leading-[0.95]">Кожа, перец<br>и ветивер</h2>
+    <a href="shop.html?cat=men" class="btn btn-solid">Смотреть линию</a>
+  </div>
+</section>
+ 
+<!-- ============ 14 · INGREDIENT / LAB FEATURE ============ -->
+<section class="px-6 md:px-14 py-24 md:py-32 max-w-[1440px] mx-auto grid lg:grid-cols-3 gap-8">
+  <div class="reveal">
+    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=900&auto=format&fit=crop" class="w-full aspect-square object-cover mb-6" alt="Гранат">
+    <h3 class="font-display text-2xl mb-2">Гранат</h3>
+    <p class="text-sm text-paper/55 leading-relaxed">Антиоксидантный концентрат в сыворотке Ember Elixir возвращает коже плотность.</p>
+  </div>
+  <div class="reveal">
+    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=900&auto=format&fit=crop" class="w-full aspect-square object-cover mb-6" alt="Центелла">
+    <h3 class="font-display text-2xl mb-2">Центелла азиатская</h3>
+    <p class="text-sm text-paper/55 leading-relaxed">Успокаивает и восстанавливает барьер кожи в ночном креме Velvet Repair.</p>
+  </div>
+  <div class="reveal">
+    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=900&auto=format&fit=crop" class="w-full aspect-square object-cover mb-6" alt="Дымный уд">
+    <h3 class="font-display text-2xl mb-2">Дымный уд</h3>
+    <p class="text-sm text-paper/55 leading-relaxed">Сердце ароматов Noir Ember и Blood Amber — плотный и почти осязаемый шлейф.</p>
+  </div>
+</section>
+
+
+<!-- ============ 17 · FINAL CTA ============ -->
+<section class="relative py-28 px-6 md:px-14 bg-red text-paper text-center overflow-hidden">
+  <h2 class="font-display text-4xl md:text-6xl mb-8 reveal max-w-2xl mx-auto">Готовы провести свою линию?</h2>
+  <a href="shop.html" class="btn" style="background:var(--black);border-color:var(--black);">Смотреть каталог</a>
+</section>
+
+
+
+
+
+<!-- ============ GALLERY TEASER ============ -->
+<section class="relative py-28 md:py-40 px-6 md:px-14 bg-blacksoft border-y border-line overflow-hidden">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div class="reveal">
+        <span class="eyebrow mb-4">Lookbook</span>
+        <h2 class="font-display text-5xl md:text-7xl">Галерея REDLINE</h2>
+      </div>
+      <a href="gallery.html" class="btn btn-light reveal">Вся галерея</a>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <a href="perfume.html?id=pf-03" class="relative reveal group overflow-hidden aspect-[3/4] col-span-2 row-span-2">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1200&auto=format&fit=crop" alt="Noir Ember" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <span class="badge absolute top-5 left-5">500 флаконов</span>
+        <div class="absolute bottom-6 left-6 right-6">
+          <h3 class="font-display text-3xl mb-2">Noir Ember</h3>
+          <p class="text-paper/70 text-sm mb-4 max-w-xs">Дымный уд и тлеющий сандал — откройте ароматную историю флакона.</p>
+          <span class="btn btn-solid !py-3 !px-6 !text-[10px]">Открыть историю →</span>
+        </div>
+      </a>
+      <a href="gallery.html" class="relative reveal group overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" alt="Текстура" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 grayscale-[.2]">
+        <div class="absolute inset-0 bg-black/20"></div>
+      </a>
+      <a href="gallery.html" class="relative reveal group overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop" alt="Макияж REDLINE" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 grayscale-[.2]">
+        <div class="absolute inset-0 bg-black/20"></div>
+      </a>
+      <a href="gallery.html" class="relative reveal group overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=800&auto=format&fit=crop" alt="Лаборатория REDLINE" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 grayscale-[.2]">
+        <div class="absolute inset-0 bg-black/20"></div>
+      </a>
+      <a href="gallery.html" class="relative reveal group overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1560859251-d563a49c5e4a?q=80&w=800&auto=format&fit=crop" alt="Помада крупным планом" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 grayscale-[.2]">
+        <div class="absolute inset-0 bg-black/20"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ BRAND FILM (full-bleed video) ============ -->
+<section class="filmsection">
+  <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop">
+    <source src="https://cdn.pixabay.com/video/2022/01/24/105581-670503077_large.mp4" type="video/mp4">
+  </video>
+  <div class="film-scrim"></div>
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+    <span class="eyebrow mb-6 justify-center">Философия бренда</span>
+    <p class="font-display text-[8vw] sm:text-[5vw] lg:text-[3.4vw] leading-[1.1] max-w-4xl reveal">
+      Мы не следуем трендам. Мы проводим <span class="text-redbright">линию</span> — и приглашаем идти по ней.
+    </p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS SWIPER ============ -->
+<section class="py-28 md:py-40 px-6 md:px-14 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto">
+    <span class="eyebrow mb-10 block reveal">Отзывы</span>
+    <div class="swiper" id="review-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <blockquote>
+            <p class="font-display text-3xl leading-snug mb-6 max-w-xl">«Впервые помада держится дольше, чем моя решимость её не трогать».</p>
+            <footer class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50">Диёра, Ташкент</footer>
+          </blockquote>
+        </div>
+        <div class="swiper-slide">
+          <blockquote>
+            <p class="font-display text-3xl leading-snug mb-6 max-w-xl">«Ember Elixir — единственная сыворотка, после которой коллеги спрашивают, где я была в отпуске».</p>
+            <footer class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50">Мадина, Самарканд</footer>
+          </blockquote>
+        </div>
+        <div class="swiper-slide">
+          <blockquote>
+            <p class="font-display text-3xl leading-snug mb-6 max-w-xl">«Noir Ember не парфюм, а подпись. Его помнят даже после того, как я ухожу».</p>
+            <footer class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50">Азиз, Бухара</footer>
+          </blockquote>
+        </div>
+        <div class="swiper-slide">
+          <blockquote>
+            <p class="font-display text-3xl leading-snug mb-6 max-w-xl">«Root Ember — единственное средство, после которого мама перестала одалживать мой фен».</p>
+            <footer class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50">Нилуфар, Ташкент</footer>
+          </blockquote>
+        </div>
+      </div>
+      <div class="swiper-pagination mt-10 !static"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<div class="relative py-28 px-6 md:px-14 bg-red text-paper overflow-hidden">
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
+    <div class="reveal">
+      <h2 class="font-display text-4xl md:text-5xl mb-3">Первыми узнавайте о новых линиях</h2>
+      <p class="text-paper/80 text-sm">Никакого спама — только релизы, лимитки и приглашения на закрытые показы.</p>
+    </div>
+    <form class="flex w-full lg:w-auto gap-0 reveal" onsubmit="event.preventDefault(); showToast('Спасибо! Вы подписаны на рассылку REDLINE.'); this.reset();">
+      <input type="email" required placeholder="ваш email" class="bg-transparent border-b border-paper/50 px-2 py-4 min-w-[240px] flex-1 placeholder:text-paper/60 focus:outline-none focus:border-paper">
+      <button type="submit" class="font-mono text-[11px] tracking-widest2 uppercase border-b border-paper px-6 hover:opacity-70 transition">Подписаться →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-24 pb-10 bg-black border-t border-line">
+  <div class="max-w-[1440px] mx-auto grid md:grid-cols-4 gap-12 mb-20">
+    <div>
+      <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+      <p class="text-paper/50 text-sm mt-4 max-w-[220px]">Люксовая косметика Узбекистана. Одна линия. Ноль компромиссов.</p>
+    </div>
+    <div>
+      <h4 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-5">Каталог</h4>
+      <ul class="space-y-3 text-sm text-paper/70">
+        <li><a href="shop.html?cat=lips" class="hover:text-redbright transition">Губы</a></li>
+        <li><a href="shop.html?cat=skin" class="hover:text-redbright transition">Уход</a></li>
+        <li><a href="shop.html?cat=hair" class="hover:text-redbright transition">Волосы</a></li>
+        <li><a href="shop.html?cat=parfum" class="hover:text-redbright transition">Парфюм</a></li>
+        <li><a href="shop.html?cat=men" class="hover:text-redbright transition">Для него</a></li>
+        <li><a href="shop.html?cat=home" class="hover:text-redbright transition">Ароматы дома</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-5">Компания</h4>
+      <ul class="space-y-3 text-sm text-paper/70">
+        <li><a href="about.html" class="hover:text-redbright transition">О бренде</a></li>
+        <li><a href="contact.html" class="hover:text-redbright transition">Контакты</a></li>
+        <li><a href="#manifesto" class="hover:text-redbright transition">Манифест</a></li>
+        <li><a href="shop.html" class="hover:text-redbright transition">Магазин</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-5">Контакты</h4>
+      <ul class="space-y-3 text-sm text-paper/70">
+        <li>+998 55 517 77 88</li>
+        <li>hello@redline.uz</li>
+        <li>Ташкент, Мирзо-Улугбек</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 border-t border-line pt-8 font-mono text-[11px] text-paper/40 uppercase tracking-widest2">
+    <span>© 2026 REDLINE. Все права защищены.</span>
+    <span>Design &amp; Code — Studio Redline</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // bestsellers -> swiper slides
+    const grid = document.getElementById('bestsellers-grid');
+    const picks = REDLINE_PRODUCTS.slice(0,8);
+    grid.innerHTML = picks.map(p => `
+      <div class="swiper-slide" style="width:280px;">
+        <a href="${productHref(p)}" class="product-card group block">
+          <div class="img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            ${p.badge ? `<span class="badge absolute top-3 left-3">${p.badge}</span>` : ''}
+            <div class="quick-add" data-add-to-cart="${p.id}" onclick="event.preventDefault(); event.stopPropagation();">+ В корзину</div>
+          </div>
+          <div class="p-4 text-paper">
+            <div class="font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-1">${p.line}</div>
+            <div class="font-display text-lg mb-1">${p.name}</div>
+            <div class="font-mono text-sm text-redbright">${formatSum(p.price)}</div>
+          </div>
+        </a>
+      </div>
+    `).join('');
+    
+
+    // category swiper
+    const catWrap = document.getElementById('cat-wrapper');
+    catWrap.innerHTML = REDLINE_CATEGORIES.map(c => `
+      <div class="swiper-slide" style="width:230px;">
+        <a href="shop.html?cat=${c.id}" class="cat-card">
+          <img src="${c.img}" alt="${c.label}">
+          <div class="cat-overlay"></div>
+          <div class="cat-arrow font-mono text-xs">↗</div>
+          <div class="cat-label">${c.label}</div>
+        </a>
+      </div>
+    `).join('');
+
+    if(typeof Swiper !== 'undefined'){
+      new Swiper('#hero-swiper', {
+        loop: true, effect: 'fade', speed: 900,
+        autoplay: { delay: 6000, disableOnInteraction: false },
+        pagination: { el: '#hero-swiper .swiper-pagination', clickable: true },
+        navigation: { nextEl: '#hero-swiper .swiper-button-next', prevEl: '#hero-swiper .swiper-button-prev' }
+      });
+      new Swiper('#cat-swiper', {
+        slidesPerView: 'auto', spaceBetween: 16, freeMode: true,
+        breakpoints: { 1024: { spaceBetween: 20 } }
+      });
+      new Swiper('#best-swiper', {
+        slidesPerView: 'auto', spaceBetween: 20, freeMode: true,
+        navigation: { nextEl: null }
+      });
+      new Swiper('#review-swiper', {
+        loop: true, speed: 700,
+        autoplay: { delay: 5000, disableOnInteraction: false },
+        pagination: { el: '#review-swiper .swiper-pagination', clickable: true }
+      });
+    }
+  });
+
+  // hero mute toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('hero-mute');
+    const icon = document.getElementById('mute-icon');
+    if(!btn) return;
+    let muted = true;
+    btn.addEventListener('click', () => {
+      const vids = document.querySelectorAll('#hero-swiper video');
+      muted = !muted;
+      vids.forEach(v => v.muted = muted);
+      icon.innerHTML = muted
+        ? '<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+        : '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
+    });
+  });
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

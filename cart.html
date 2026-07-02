@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Корзина — REDLINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300 bg-black/90 backdrop-blur">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link">Парфюм</a>
+      <a href="contact.html" class="nav-link">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="cart.html" class="relative text-redbright" data-cursor-grow>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="contact.html" class="font-display text-4xl">Контакты</a>
+</div>
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="pt-40 pb-10 px-6 md:px-14 max-w-[1440px] mx-auto">
+  <div class="font-mono text-[11px] uppercase tracking-widest2 text-paper/40 mb-6">
+    <a href="index.html" class="hover:text-paper transition">Главная</a> / <span class="text-paper/70">Корзина</span>
+  </div>
+  <h1 class="font-display text-[13vw] sm:text-[7vw] lg:text-6xl leading-[0.95]">Ваша <span class="text-redbright">линия</span></h1>
+</section>
+
+<!-- ============ CART CONTENT ============ -->
+<section class="px-6 md:px-14 pb-32 max-w-[1440px] mx-auto">
+  <div id="cart-page-root"></div>
+</section>
+
+<!-- ============ YOU MAY ALSO LIKE ============ -->
+<section id="upsell-section" class="px-6 md:px-14 pb-32 max-w-[1440px] mx-auto hidden">
+  <span class="eyebrow mb-8 block">Дополните линию</span>
+  <div id="upsell-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-20 pb-10 bg-blacksoft border-t border-line">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+    <span class="font-mono text-[11px] text-paper/40 uppercase tracking-widest2">© 2026 REDLINE. Все права защищены.</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+  const PROMO_CODES = { 'REDLINE10': 0.10, 'FIRSTLINE': 0.15 };
+  let appliedPromo = null;
+
+  function renderCartPage(){
+    const root = document.getElementById('cart-page-root');
+    const upsellSection = document.getElementById('upsell-section');
+    const items = Cart.get();
+
+    if(items.length === 0){
+      root.innerHTML = `
+        <div class="py-20 text-center border-t border-line">
+          <p class="font-display text-3xl mb-4">Ваша корзина пока пуста</p>
+          <p class="text-paper/50 text-sm mb-10 max-w-md mx-auto">Загляните в каталог REDLINE — там помады, сыворотки и парфюм, объединённые одной линией цвета.</p>
+          <a href="shop.html" class="btn btn-solid">Перейти в каталог</a>
+        </div>`;
+      upsellSection.classList.add('hidden');
+      return;
+    }
+
+    const lines = items.map(i => {
+      const p = REDLINE_PRODUCTS.find(p => p.id === i.id);
+      if(!p) return '';
+      return `
+      <div class="grid grid-cols-[100px_1fr] sm:grid-cols-[120px_1fr_auto_auto] gap-5 sm:gap-8 items-center py-8 border-b border-line" data-line="${p.id}">
+        <a href="product.html?id=${p.id}" class="block aspect-[4/5] overflow-hidden w-[100px] sm:w-[120px]">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+        </a>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest2 text-paper/40 mb-1">${p.line}</div>
+          <a href="product.html?id=${p.id}" class="font-display text-2xl hover:text-redbright transition">${p.name}</a>
+          <div class="font-mono text-sm text-paper/50 mt-2 sm:hidden">${formatSum(p.price)}</div>
+          <button class="mt-3 font-mono text-[10px] uppercase tracking-widest2 text-paper/40 hover:text-redbright transition flex items-center gap-2" data-remove-line="${p.id}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+            Удалить
+          </button>
+        </div>
+        <div class="hidden sm:block font-mono text-sm text-paper/50 whitespace-nowrap">${formatSum(p.price)}</div>
+        <div class="flex sm:flex-col items-center sm:items-end gap-4 sm:gap-3 col-span-2 sm:col-span-1">
+          <div class="flex items-center border border-line">
+            <button class="w-9 h-9 font-mono hover:text-redbright transition" data-line-minus="${p.id}">−</button>
+            <span class="w-9 text-center font-mono text-sm">${i.qty}</span>
+            <button class="w-9 h-9 font-mono hover:text-redbright transition" data-line-plus="${p.id}">+</button>
+          </div>
+          <span class="font-mono text-sm text-redbright whitespace-nowrap">${formatSum(p.price * i.qty)}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    const subtotal = Cart.total();
+    const discount = appliedPromo ? Math.round(subtotal * appliedPromo.rate) : 0;
+    const shipping = subtotal - discount >= 500000 || items.length === 0 ? 0 : 25000;
+    const grandTotal = subtotal - discount + shipping;
+
+    root.innerHTML = `
+      <div class="grid lg:grid-cols-[1fr_380px] gap-16 border-t border-line">
+        <div>${lines}</div>
+
+        <div class="lg:pt-8">
+          <div class="bg-blacksoft border border-line p-8 lg:sticky lg:top-32">
+            <h3 class="font-display text-2xl mb-6">Сумма заказа</h3>
+
+            <div class="space-y-3 font-mono text-xs uppercase tracking-widest2 text-paper/60 mb-6">
+              <div class="flex justify-between"><span>Товары (${items.reduce((s,i)=>s+i.qty,0)})</span><span class="text-paper">${formatSum(subtotal)}</span></div>
+              ${discount > 0 ? `<div class="flex justify-between text-redbright"><span>Скидка (${appliedPromo.code})</span><span>−${formatSum(discount)}</span></div>` : ''}
+              <div class="flex justify-between"><span>Доставка</span><span class="text-paper">${shipping === 0 ? 'Бесплатно' : formatSum(shipping)}</span></div>
+            </div>
+
+            <div class="flex gap-0 mb-2">
+              <input id="promo-input" type="text" placeholder="Промокод" class="input-line flex-1 text-sm" style="padding:12px 2px;">
+              <button id="promo-apply" class="font-mono text-[10px] uppercase tracking-widest2 px-4 border-b border-line hover:text-redbright hover:border-redbright transition whitespace-nowrap">Применить</button>
+            </div>
+            <p id="promo-msg" class="text-xs mb-6 h-4"></p>
+
+            <div class="flex justify-between items-baseline border-t border-line pt-5 mb-8">
+              <span class="font-mono text-xs uppercase tracking-widest2 text-paper/60">Итого</span>
+              <span class="font-display text-3xl text-redbright">${formatSum(grandTotal)}</span>
+            </div>
+
+            <a href="#checkout" id="checkout-btn" class="btn btn-solid w-full justify-center">Оформить заказ</a>
+            <a href="shop.html" class="block text-center mt-5 font-mono text-[11px] uppercase tracking-widest2 text-paper/50 hover:text-paper transition">← Продолжить покупки</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="checkout" class="mt-24 pt-16 border-t border-line max-w-2xl">
+        <span class="eyebrow mb-6 block">Оформление заказа</span>
+        <h2 class="font-display text-4xl mb-10">Данные доставки</h2>
+        <form id="checkout-form">
+          <div class="grid sm:grid-cols-2 gap-6 mb-6">
+            <input required placeholder="Имя и фамилия" class="input-line">
+            <input required type="tel" placeholder="Телефон" class="input-line">
+          </div>
+          <input required placeholder="Адрес доставки" class="input-line mb-6">
+          <div class="grid sm:grid-cols-2 gap-6 mb-8">
+            <input placeholder="Город" value="Ташкент" class="input-line">
+            <select class="input-line font-mono text-xs uppercase tracking-widest2 bg-transparent">
+              <option>Оплата картой при получении</option>
+              <option>Payme</option>
+              <option>Click</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-solid">Подтвердить заказ — ${formatSum(grandTotal)}</button>
+        </form>
+      </div>
+    `;
+
+    // upsell: items not already in cart
+    const inCartIds = items.map(i => i.id);
+    const upsell = REDLINE_PRODUCTS.filter(p => !inCartIds.includes(p.id)).slice(0,4);
+    if(upsell.length){
+      document.getElementById('upsell-grid').innerHTML = upsell.map(p => `
+        <a href="product.html?id=${p.id}" class="product-card group">
+          <div class="img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <div class="quick-add" data-add-to-cart="${p.id}" onclick="event.preventDefault(); event.stopPropagation();">+ В корзину</div>
+          </div>
+          <div class="p-4 text-paper">
+            <div class="font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-1">${p.line}</div>
+            <div class="font-display text-lg mb-1">${p.name}</div>
+            <div class="font-mono text-sm text-redbright">${formatSum(p.price)}</div>
+          </div>
+        </a>
+      `).join('');
+      upsellSection.classList.remove('hidden');
+    } else {
+      upsellSection.classList.add('hidden');
+    }
+
+    bindPromo();
+    bindCheckout(grandTotal);
+  }
+
+  function bindPromo(){
+    const btn = document.getElementById('promo-apply');
+    const input = document.getElementById('promo-input');
+    const msg = document.getElementById('promo-msg');
+    if(!btn) return;
+    btn.addEventListener('click', () => {
+      const code = input.value.trim().toUpperCase();
+      if(!code){ return; }
+      if(PROMO_CODES[code]){
+        appliedPromo = { code, rate: PROMO_CODES[code] };
+        msg.textContent = `Промокод применён: −${PROMO_CODES[code]*100}%`;
+        msg.className = 'text-xs mb-6 h-4 text-redbright';
+        renderCartPage();
+      } else {
+        msg.textContent = 'Промокод не найден';
+        msg.className = 'text-xs mb-6 h-4 text-paper/40';
+      }
+    });
+  }
+
+  function bindCheckout(total){
+    const form = document.getElementById('checkout-form');
+    if(!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      Cart.save([]);
+      appliedPromo = null;
+      showToast('Заказ оформлен! Мы свяжемся с вами в течение часа.');
+      renderCartPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // line item interactions
+  document.addEventListener('click', (e) => {
+    const minus = e.target.closest('[data-line-minus]');
+    const plus = e.target.closest('[data-line-plus]');
+    const rm = e.target.closest('[data-remove-line]');
+    if(minus){
+      const id = minus.getAttribute('data-line-minus');
+      const item = Cart.get().find(i => i.id === id);
+      if(item){ item.qty <= 1 ? Cart.remove(id) : Cart.setQty(id, item.qty - 1); }
+    }
+    if(plus){
+      const id = plus.getAttribute('data-line-plus');
+      const item = Cart.get().find(i => i.id === id);
+      if(item) Cart.setQty(id, item.qty + 1);
+    }
+    if(rm){
+      Cart.remove(rm.getAttribute('data-remove-line'));
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', renderCartPage);
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

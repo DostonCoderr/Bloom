@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — REDLINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+<div class="redline-wrap" id="redline-wrap" style="height:100%;">
+  <svg id="redline-svg" width="2" height="100%" viewBox="0 0 2 2600" preserveAspectRatio="none">
+    <path id="redline-path" d="M1,0 L1,2600"></path>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300 bg-black/90 backdrop-blur">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link">Парфюм</a>
+      <a href="contact.html" class="nav-link text-redbright">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="cart.html" class="relative" data-cursor-grow data-cart-open>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="contact.html" class="font-display text-4xl">Контакты</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="pt-40 pb-20 px-6 md:px-14 max-w-[1440px] mx-auto">
+  <span class="eyebrow mb-6 block reveal">Связаться</span>
+  <h1 class="font-display text-[13vw] sm:text-[7vw] lg:text-6xl leading-[0.95] reveal">Проведём<br><span class="text-redbright">линию вместе</span></h1>
+</section>
+
+<!-- ============ FORM + INFO ============ -->
+<section class="px-6 md:px-14 pb-32 max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-16">
+
+  <form class="reveal" onsubmit="event.preventDefault(); showToast('Сообщение отправлено. Ответим в течение дня.'); this.reset();">
+    <div class="grid sm:grid-cols-2 gap-6 mb-6">
+      <input required placeholder="Имя" class="input-line">
+      <input required type="tel" placeholder="Телефон" class="input-line">
+    </div>
+    <input required type="email" placeholder="Email" class="input-line mb-6">
+    <select class="input-line mb-6 font-mono text-xs uppercase tracking-widest2 bg-transparent">
+      <option>Вопрос о заказе</option>
+      <option>Сотрудничество / опт</option>
+      <option>Возврат товара</option>
+      <option>Другое</option>
+    </select>
+    <textarea required placeholder="Сообщение" rows="4" class="input-line mb-8 resize-none"></textarea>
+    <button type="submit" class="btn btn-solid">Отправить сообщение</button>
+  </form>
+
+  <div class="reveal">
+    <div class="border-t border-line py-6">
+      <h3 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-3">Телефон</h3>
+      <p class="font-display text-2xl">+998 55 517 77 88</p>
+    </div>
+    <div class="border-t border-line py-6">
+      <h3 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-3">Почта</h3>
+      <p class="font-display text-2xl">hello@redline.uz</p>
+    </div>
+    <div class="border-t border-line py-6">
+      <h3 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-3">Флагманский бутик</h3>
+      <p class="font-display text-2xl">Ташкент, Мирзо-Улугбек,<br>ул. Амира Темура, 12</p>
+      <p class="text-paper/50 text-sm mt-2">Ежедневно · 10:00 — 21:00</p>
+    </div>
+    <div class="border-t border-b border-line py-6">
+      <h3 class="font-mono text-[11px] uppercase tracking-widest2 text-paper/50 mb-3">Соцсети</h3>
+      <div class="flex gap-6 font-mono text-sm uppercase tracking-widest2">
+        <a href="#" class="hover:text-redbright transition">Instagram</a>
+        <a href="#" class="hover:text-redbright transition">Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP STRIP ============ -->
+<section class="relative h-[45vh] overflow-hidden border-t border-line">
+  <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1600&auto=format&fit=crop" alt="Ташкент" class="w-full h-full object-cover grayscale contrast-125 opacity-40">
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="text-center">
+      <div class="w-3 h-3 rounded-full bg-redbright mx-auto mb-4" style="box-shadow:0 0 24px 6px var(--red-glow)"></div>
+      <p class="font-display text-2xl">Флагманский бутик REDLINE</p>
+      <p class="font-mono text-xs uppercase tracking-widest2 text-paper/50 mt-2">Ташкент, Узбекистан</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-20 pb-10 bg-blacksoft border-t border-line">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+    <span class="font-mono text-[11px] text-paper/40 uppercase tracking-widest2">© 2026 REDLINE. Все права защищены.</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

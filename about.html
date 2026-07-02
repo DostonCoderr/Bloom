@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О бренде — REDLINE</title>
+<meta name="description" content="История REDLINE: от первого алого пигмента до люксовой линии макияжа, ухода и парфюмерии.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+<div class="redline-wrap" id="redline-wrap" style="height:100%;">
+  <svg id="redline-svg" width="2" height="100%" viewBox="0 0 2 5200" preserveAspectRatio="none">
+    <path id="redline-path" d="M1,0 L1,5200"></path>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link text-redbright">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link">Парфюм</a>
+      <a href="contact.html" class="nav-link">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="cart.html" class="relative" data-cursor-grow data-cart-open>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="contact.html" class="font-display text-4xl">Контакты</a>
+</div>
+
+<!-- ============ VIDEO HERO ============ -->
+<section class="relative h-[85vh] min-h-[520px] overflow-hidden">
+  <div class="hero-video-wrap">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1615397587950-3ce6a02d1b7a?q=80&w=1600&auto=format&fit=crop">
+      <source src="https://cdn.pixabay.com/video/2018/09/16/18253-290360042_large.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="relative z-10 h-full flex flex-col justify-center px-6 md:px-14 max-w-3xl pt-20">
+    <span class="eyebrow mb-6">О бренде</span>
+    <h1 class="hero-title text-[13vw] sm:text-[7vw] lg:text-[5vw] uppercase">История<br>одной <span class="text-redbright">капли</span></h1>
+    <p class="mt-8 max-w-lg text-paper/75 text-[15px] leading-relaxed">В 2018 году в Ташкенте одна формула алого пигмента положила начало линии, которая сегодня объединяет макияж, уход, парфюм и заботу о доме.</p>
+  </div>
+</section>
+
+<!-- ============ STORY TEXT ============ -->
+<section class="py-24 md:py-32 px-6 md:px-14 max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-10">
+  <div class="lg:col-span-4 reveal">
+    <span class="eyebrow">Начало</span>
+  </div>
+  <div class="lg:col-span-8 reveal">
+    <p class="font-display text-[6vw] sm:text-[3.4vw] lg:text-[2.2vw] leading-[1.25]">
+      REDLINE родился не в маркетинговом отделе, а в маленькой лаборатории, где химик-технолог по имени Дилноза три года добивалась одного оттенка алого — того, что не выцветает и не тускнеет к вечеру.
+      Сегодня этот пигмент — основа для 120+ формул: от помады до парфюма.
+    </p>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="px-6 md:px-14 pb-28 max-w-[1440px] mx-auto">
+  <div class="grid md:grid-cols-4 gap-8">
+    <div class="border-t border-line pt-6 reveal">
+      <div class="font-display text-3xl mb-2 text-redbright">2018</div>
+      <p class="text-sm text-paper/60">Первая формула алого пигмента и запуск линии помад в Ташкенте.</p>
+    </div>
+    <div class="border-t border-line pt-6 reveal">
+      <div class="font-display text-3xl mb-2 text-redbright">2021</div>
+      <p class="text-sm text-paper/60">Запуск линии ухода Ember — сыворотки и кремы на основе граната и ретинола.</p>
+    </div>
+    <div class="border-t border-line pt-6 reveal">
+      <div class="font-display text-3xl mb-2 text-redbright">2023</div>
+      <p class="text-sm text-paper/60">Первый флагманский бутик и коллаборация с парфюмерами Ташкента — рождение Noir Ember.</p>
+    </div>
+    <div class="border-t border-line pt-6 reveal">
+      <div class="font-display text-3xl mb-2 text-redbright">2026</div>
+      <p class="text-sm text-paper/60">120+ формул, собственная лаборатория и доставка по всему Узбекистану.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIAGONAL DIVIDER ============ -->
+<div class="slash-divider">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <polygon points="0,140 1440,0 1440,140" fill="#f6f3ee"></polygon>
+    <polygon points="0,140 1440,0 0,0" fill="#0a0908"></polygon>
+  </svg>
+</div>
+
+<!-- ============ VALUES SWIPER (light section) ============ -->
+<section class="bg-paper text-black py-24 md:py-32 px-6 md:px-14 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto">
+    <span class="eyebrow mb-4 block reveal">Ценности</span>
+    <h2 class="font-display text-5xl md:text-7xl mb-14 reveal">На чём держится линия</h2>
+  </div>
+  <div class="max-w-[1440px] mx-auto">
+    <div class="swiper" id="values-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide" style="width:320px;">
+          <div class="border border-black/10 p-8 h-full">
+            <div class="font-mono text-redbright text-sm mb-6">01</div>
+            <h3 class="font-display text-2xl mb-3">Честная формула</h3>
+            <p class="text-black/60 text-sm leading-relaxed">Каждый состав публикуется полностью — без «отдушек» и скрытых компонентов.</p>
+          </div>
+        </div>
+        <div class="swiper-slide" style="width:320px;">
+          <div class="border border-black/10 p-8 h-full">
+            <div class="font-mono text-redbright text-sm mb-6">02</div>
+            <h3 class="font-display text-2xl mb-3">Ноль тестов на животных</h3>
+            <p class="text-black/60 text-sm leading-relaxed">Вся линия сертифицирована как cruelty-free с первого дня существования бренда.</p>
+          </div>
+        </div>
+        <div class="swiper-slide" style="width:320px;">
+          <div class="border border-black/10 p-8 h-full">
+            <div class="font-mono text-redbright text-sm mb-6">03</div>
+            <h3 class="font-display text-2xl mb-3">Локальное производство</h3>
+            <p class="text-black/60 text-sm leading-relaxed">Лаборатория и большая часть цепочки поставок — в Ташкенте.</p>
+          </div>
+        </div>
+        <div class="swiper-slide" style="width:320px;">
+          <div class="border border-black/10 p-8 h-full">
+            <div class="font-mono text-redbright text-sm mb-6">04</div>
+            <h3 class="font-display text-2xl mb-3">Один пигмент — все линии</h3>
+            <p class="text-black/60 text-sm leading-relaxed">Алый REDLINE переходит из помады в парфюм и упаковку — это и есть подпись бренда.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="py-28 md:py-40 px-6 md:px-14 text-center">
+  <p class="font-display text-[9vw] sm:text-[5vw] lg:text-[3.4vw] leading-[1.15] max-w-4xl mx-auto reveal">
+    «Мы делаем косметику для тех, кто не боится быть <span class="text-redbright">замеченным</span>».
+  </p>
+  <p class="mt-8 font-mono text-[11px] uppercase tracking-widest2 text-paper/50 reveal">Дилноза Каримова, основательница REDLINE</p>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="relative py-24 px-6 md:px-14 bg-red text-paper text-center">
+  <h2 class="font-display text-4xl md:text-5xl mb-8 reveal">Готовы провести свою линию?</h2>
+  <a href="shop.html" class="btn btn-solid" style="background:var(--black);border-color:var(--black);">Смотреть каталог</a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-20 pb-10 bg-blacksoft border-t border-line">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+    <span class="font-mono text-[11px] text-paper/40 uppercase tracking-widest2">© 2026 REDLINE. Все права защищены.</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if(typeof Swiper !== 'undefined'){
+      new Swiper('#values-swiper', { slidesPerView: 'auto', spaceBetween: 20, freeMode: true });
+    }
+  });
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

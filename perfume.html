@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Парфюм — REDLINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { black:'#0a0908', blacksoft:'#141210', blackcard:'#1a1715', paper:'#f6f3ee', paperdim:'#e9e4da', red:'#c8102e', reddeep:'#6e0b1c', redbright:'#ff2b45' },
+      fontFamily: { display:['"Bodoni Moda"','serif'], body:['Manrope','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+    } }
+  }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
+</head>
+<body class="bg-black text-paper font-body antialiased">
+
+<div class="grain"></div>
+<div class="redline-wrap" id="redline-wrap" style="height:100%;">
+  <svg id="redline-svg" width="2" height="100%" viewBox="0 0 2 4200" preserveAspectRatio="none">
+    <path id="redline-path" d="M1,0 L1,4200"></path>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300 bg-black/90 backdrop-blur">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="font-display font-800 text-2xl tracking-tight">RED<span class="text-redbright">LINE</span></a>
+    <nav class="hidden lg:flex items-center gap-10 font-mono text-[11px] tracking-[.2em] uppercase">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="shop.html" class="nav-link">Каталог</a>
+      <a href="about.html" class="nav-link">О бренде</a>
+      <a href="shop.html?cat=parfum" class="nav-link text-redbright">Парфюм</a>
+      <a href="gallery.html" class="nav-link">Галерея</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <a href="cart.html" class="relative" data-cursor-grow data-cart-open>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 2H2"/></svg>
+        <span data-cart-count class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red text-[9px] items-center justify-center font-mono" style="display:none;">0</span>
+      </a>
+      <button id="nav-toggle" class="lg:hidden flex flex-col gap-[5px]" aria-label="Меню">
+        <span class="w-6 h-[1px] bg-paper"></span>
+        <span class="w-6 h-[1px] bg-paper"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav flex flex-col items-center justify-center gap-8">
+  <button id="mobile-nav-close" class="absolute top-6 right-6 text-3xl font-display">&times;</button>
+  <a href="index.html" class="font-display text-4xl">Главная</a>
+  <a href="shop.html" class="font-display text-4xl">Каталог</a>
+  <a href="about.html" class="font-display text-4xl">О бренде</a>
+  <a href="shop.html?cat=parfum" class="font-display text-4xl">Парфюм</a>
+  <a href="gallery.html" class="font-display text-4xl">Галерея</a>
+</div>
+
+<!-- ============ BREADCRUMB ============ -->
+<div class="pt-28 px-6 md:px-14 max-w-[1440px] mx-auto font-mono text-[11px] uppercase tracking-widest2 text-paper/40">
+  <a href="index.html" class="hover:text-paper transition">Главная</a> /
+  <a href="shop.html?cat=parfum" class="hover:text-paper transition">Парфюм</a> /
+  <span id="crumb-name" class="text-paper/70"></span>
+</div>
+
+<!-- ============ PRODUCT (bottle stage + info) ============ -->
+<section class="px-6 md:px-14 py-12 max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-14 items-center">
+
+  <!-- animated glass bottle -->
+  <div class="relative">
+    <div class="glow parallax-slow" style="width:480px;height:480px;top:-60px;left:-80px;opacity:.5;"></div>
+    <div id="bottle-stage" class="bottle-stage relative z-10">
+      <div id="bottle-tilt" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <svg id="bottle-svg" viewBox="0 0 320 460" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".05"/>
+              <stop offset="18%" stop-color="#ffffff" stop-opacity=".22"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity=".04"/>
+              <stop offset="70%" stop-color="#ffffff" stop-opacity=".16"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity=".02"/>
+            </linearGradient>
+            <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="liquidStopTop" offset="0%" stop-color="#ff2b45" stop-opacity=".9"/>
+              <stop id="liquidStopBottom" offset="100%" stop-color="#3b0a10" stop-opacity=".95"/>
+            </linearGradient>
+            <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2a2624"/>
+              <stop offset="45%" stop-color="#0a0908"/>
+              <stop offset="100%" stop-color="#221f1d"/>
+            </linearGradient>
+            <radialGradient id="shineGrad" cx="30%" cy="20%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity="0.5"/>
+            </filter>
+            <clipPath id="bottleClip">
+              <path d="M110,150 L110,120 Q110,104 126,104 L194,104 Q210,104 210,120 L210,150 Q246,178 246,224 L246,410 Q246,432 224,432 L96,432 Q74,432 74,410 L74,224 Q74,178 110,150 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- soft ground shadow -->
+          <ellipse cx="160" cy="444" rx="78" ry="12" fill="#000" opacity=".45"/>
+
+          <g filter="url(#softShadow)">
+            <!-- bottle glass body -->
+            <path class="bottle-glass" d="M110,150 L110,120 Q110,104 126,104 L194,104 Q210,104 210,120 L210,150 Q246,178 246,224 L246,410 Q246,432 224,432 L96,432 Q74,432 74,410 L74,224 Q74,178 110,150 Z"
+                  fill="#141210" stroke="rgba(246,243,238,.18)" stroke-width="1.5"/>
+
+            <!-- liquid fill, clipped to bottle silhouette -->
+            <g clip-path="url(#bottleClip)">
+              <rect id="liquid-rect" class="bottle-liquid" x="60" y="220" width="200" height="230" fill="url(#liquidGrad)"/>
+              <!-- liquid surface shimmer line -->
+              <rect id="liquid-surface" x="60" y="218" width="200" height="4" fill="#ffffff" opacity=".25"/>
+            </g>
+
+            <!-- glass refraction overlay -->
+            <path d="M110,150 L110,120 Q110,104 126,104 L194,104 Q210,104 210,120 L210,150 Q246,178 246,224 L246,410 Q246,432 224,432 L96,432 Q74,432 74,410 L74,224 Q74,178 110,150 Z"
+                  fill="url(#glassGrad)"/>
+
+            <!-- neck / shoulder highlight -->
+            <path d="M112,150 Q160,132 208,150" fill="none" stroke="rgba(246,243,238,.35)" stroke-width="1"/>
+
+            <!-- cap -->
+            <rect x="120" y="58" width="80" height="52" rx="6" fill="url(#capGrad)" stroke="rgba(246,243,238,.12)"/>
+            <rect x="120" y="58" width="80" height="10" rx="4" fill="#000" opacity=".25"/>
+
+            <!-- label -->
+            <rect x="94" y="268" width="132" height="70" fill="#f6f3ee" opacity=".92"/>
+            <text x="160" y="298" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" fill="#0a0908" id="label-name">REDLINE</text>
+            <text x="160" y="316" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="2" fill="#6e0b1c" id="label-line">EAU DE PARFUM</text>
+            <line x1="110" y1="324" x2="210" y2="324" stroke="#c8102e" stroke-width="1"/>
+
+            <!-- moving specular shine sweep -->
+            <ellipse id="spec-shine" class="spec-shine" cx="115" cy="200" rx="26" ry="140" fill="url(#shineGrad)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- floating mist particles -->
+      <div id="mist-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
+    </div>
+    <p class="font-mono text-[10px] uppercase tracking-widest2 text-paper/35 text-center mt-6">Двигайте курсор по флакону — наклон и блик в реальном времени</p>
+  </div>
+
+  <!-- info -->
+  <div class="lg:pt-4">
+    <span id="p-line" class="eyebrow mb-6"></span>
+    <h1 id="p-name" class="font-display text-6xl mb-4"></h1>
+    <div id="p-price" class="font-mono text-2xl text-redbright mb-8"></div>
+    <p id="p-desc" class="text-paper/70 leading-relaxed mb-10 max-w-lg"></p>
+
+    <!-- accord bars -->
+    <div class="mb-10 max-w-md">
+      <div class="mb-4">
+        <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-2"><span>Верхние ноты</span></div>
+        <div id="acc-top" class="text-sm text-paper/80"></div>
+      </div>
+      <div class="mb-4">
+        <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-2"><span>Сердце</span></div>
+        <div id="acc-heart" class="text-sm text-paper/80"></div>
+      </div>
+      <div>
+        <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-2"><span>Шлейф</span></div>
+        <div id="acc-base" class="text-sm text-paper/80"></div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-6 mb-10">
+      <div class="flex items-center border border-line">
+        <button id="qty-minus" class="w-11 h-11 font-mono hover:text-redbright transition">−</button>
+        <span id="qty-val" class="w-10 text-center font-mono">1</span>
+        <button id="qty-plus" class="w-11 h-11 font-mono hover:text-redbright transition">+</button>
+      </div>
+      <button id="add-btn" class="btn btn-solid flex-1">Добавить в корзину</button>
+    </div>
+
+    <div class="border-t border-line">
+      <div class="acc-item open border-b border-line">
+        <button data-acc-head class="w-full flex justify-between items-center py-5 text-left font-mono text-[12px] uppercase tracking-widest2">
+          Стойкость и концентрация <span class="acc-icon font-display text-lg">+</span>
+        </button>
+        <div class="acc-panel">
+          <ul id="p-notes" class="pb-5 space-y-2 text-sm text-paper/60"></ul>
+        </div>
+      </div>
+      <div class="acc-item border-b border-line">
+        <button data-acc-head class="w-full flex justify-between items-center py-5 text-left font-mono text-[12px] uppercase tracking-widest2">
+          Доставка и оплата <span class="acc-icon font-display text-lg">+</span>
+        </button>
+        <div class="acc-panel">
+          <p class="pb-5 text-sm text-paper/60 leading-relaxed">Доставка по Ташкенту — 1 день, по Узбекистану — 2–4 дня. Оплата картой Payme, Click или наличными курьеру.</p>
+        </div>
+      </div>
+      <div class="acc-item border-b border-line">
+        <button data-acc-head class="w-full flex justify-between items-center py-5 text-left font-mono text-[12px] uppercase tracking-widest2">
+          Хранение флакона <span class="acc-icon font-display text-lg">+</span>
+        </button>
+        <div class="acc-panel">
+          <p class="pb-5 text-sm text-paper/60 leading-relaxed">Храните вдали от прямого солнечного света и перепадов температуры — так аромат сохраняет структуру дольше.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SILHOUETTE STRIP ============ -->
+<section class="py-16 border-y border-line overflow-hidden">
+  <div class="marquee-track font-display text-6xl md:text-8xl text-paper/10">
+    <span>Noir Ember —</span><span>Velvet Rouge —</span><span>Blood Amber —</span><span>Iron Vow —</span>
+    <span>Noir Ember —</span><span>Velvet Rouge —</span><span>Blood Amber —</span><span>Iron Vow —</span>
+  </div>
+</section>
+
+<!-- ============ RELATED ============ -->
+<section class="px-6 md:px-14 py-24 max-w-[1440px] mx-auto">
+  <span class="eyebrow mb-8 block">Продолжите линию</span>
+  <div id="related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-14 pt-20 pb-10 bg-blacksoft border-t border-line">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <a href="index.html" class="font-display font-800 text-2xl">RED<span class="text-redbright">LINE</span></a>
+    <span class="font-mono text-[11px] text-paper/40 uppercase tracking-widest2">© 2026 REDLINE. Все права защищены.</span>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || REDLINE_PRODUCTS.find(p => p.category === 'parfum').id;
+  const product = REDLINE_PRODUCTS.find(p => p.id === id && p.category === 'parfum') || REDLINE_PRODUCTS.find(p => p.category === 'parfum');
+  let qty = 1;
+
+  function render(){
+    document.getElementById('page-title').textContent = `${product.name} — REDLINE`;
+    document.getElementById('crumb-name').textContent = product.name;
+    document.getElementById('p-line').textContent = product.line;
+    document.getElementById('p-name').textContent = product.name;
+    document.getElementById('p-price').textContent = formatSum(product.price);
+    document.getElementById('p-desc').textContent = product.desc;
+    document.getElementById('p-notes').innerHTML = product.notes.map(n => `<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-redbright inline-block"></span>${n}</li>`).join('');
+    document.getElementById('label-name').textContent = product.name;
+    document.getElementById('label-line').textContent = product.line.toUpperCase();
+
+    if(product.accord){
+      document.getElementById('acc-top').textContent = product.accord.top;
+      document.getElementById('acc-heart').textContent = product.accord.heart;
+      document.getElementById('acc-base').textContent = product.accord.base;
+    }
+    if(product.liquidColor){
+      document.getElementById('liquidStopTop').setAttribute('stop-color', product.liquidColor);
+      document.getElementById('liquidStopBottom').setAttribute('stop-color', shade(product.liquidColor, -35));
+    }
+    if(product.glass === 'black'){
+      document.querySelector('.bottle-glass').setAttribute('fill', '#0a0908');
+    }
+
+    const related = REDLINE_PRODUCTS.filter(p => p.category === 'parfum' && p.id !== product.id).slice(0,4);
+    document.getElementById('related-grid').innerHTML = related.map(p => `
+      <a href="perfume.html?id=${p.id}" class="product-card group">
+        <div class="img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <div class="quick-add" data-add-to-cart="${p.id}" onclick="event.preventDefault(); event.stopPropagation();">+ В корзину</div>
+        </div>
+        <div class="p-4 text-paper">
+          <div class="font-mono text-[10px] uppercase tracking-widest2 text-paper/50 mb-1">${p.line}</div>
+          <div class="font-display text-lg mb-1">${p.name}</div>
+          <div class="font-mono text-sm text-redbright">${formatSum(p.price)}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  function shade(hex, percent){
+    const n = parseInt(hex.replace('#',''),16);
+    let r = (n>>16)+Math.round(255*percent/100);
+    let g = ((n>>8)&0xff)+Math.round(255*percent/100);
+    let b = (n&0xff)+Math.round(255*percent/100);
+    r = Math.max(0,Math.min(255,r)); g = Math.max(0,Math.min(255,g)); b = Math.max(0,Math.min(255,b));
+    return '#' + (1<<24 | r<<16 | g<<8 | b).toString(16).slice(1);
+  }
+
+  render();
+
+  document.getElementById('qty-minus').addEventListener('click', () => { qty = Math.max(1, qty-1); document.getElementById('qty-val').textContent = qty; });
+  document.getElementById('qty-plus').addEventListener('click', () => { qty += 1; document.getElementById('qty-val').textContent = qty; });
+  document.getElementById('add-btn').addEventListener('click', () => {
+    Cart.add(product.id, qty);
+    showToast(`${product.name} × ${qty} добавлено в корзину`);
+    Cart.openDrawer();
+  });
+
+  /* ============ Bottle: GSAP tilt + shine + anime.js liquid fill + mist ============ */
+  const stage = document.getElementById('bottle-stage');
+  const tiltEl = document.getElementById('bottle-tilt');
+  const shine = document.getElementById('spec-shine');
+
+  if(typeof gsap !== 'undefined'){
+    gsap.set(tiltEl, { transformPerspective: 900, transformStyle: 'preserve-3d' });
+
+    stage.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(tiltEl, { rotateY: px * 26, rotateX: -py * 18, duration: 0.6, ease: 'power3.out' });
+      gsap.to(shine, { cx: 100 + px * 140, cy: 140 + py * 140, duration: 0.5, ease: 'power2.out' });
+    });
+    stage.addEventListener('mouseleave', () => {
+      gsap.to(tiltEl, { rotateY: 0, rotateX: 0, duration: 1, ease: 'elastic.out(1, 0.5)' });
+      gsap.to(shine, { cx: 115, cy: 200, duration: 1, ease: 'power2.out' });
+    });
+
+    // gentle idle sway so the bottle never feels static
+    gsap.to(tiltEl, {
+      rotateY: 6, rotateX: -2, duration: 4, ease: 'sine.inOut',
+      yoyo: true, repeat: -1
+    });
+
+    // entrance
+    gsap.from('#bottle-svg', { opacity: 0, y: 40, scale: .92, duration: 1.1, ease: 'power3.out' });
+    gsap.from(['#p-line','#p-name','#p-price','#p-desc'], { opacity:0, y:24, duration:.9, stagger:.08, ease:'power3.out', delay:.2 });
+  }
+
+  // liquid "settle" animation on load using anime.js
+  if(typeof anime !== 'undefined'){
+    anime({
+      targets: '#liquid-rect',
+      translateY: [40, 0],
+      duration: 1400,
+      easing: 'easeOutElastic(1, .6)',
+      delay: 300
+    });
+    // liquid surface gentle shimmer
+    anime({
+      targets: '#liquid-surface',
+      opacity: [0.1, 0.4],
+      duration: 2200,
+      direction: 'alternate',
+      loop: true,
+      easing: 'easeInOutSine'
+    });
+
+    // mist particles rising from the cap
+    const mistLayer = document.getElementById('mist-layer');
+    const stageRect = () => stage.getBoundingClientRect();
+    for(let i=0;i<10;i++){
+      const dot = document.createElement('div');
+      dot.style.cssText = `position:absolute;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,43,69,0));left:${44+Math.random()*14}%;top:18%;opacity:0;`;
+      mistLayer.appendChild(dot);
+      anime({
+        targets: dot,
+        translateY: [0, -60 - Math.random()*40],
+        translateX: () => (Math.random()-0.5)*40,
+        opacity: [0, .8, 0],
+        scale: [0.6, 1.4],
+        easing: 'easeOutSine',
+        duration: 3200 + Math.random()*1400,
+        delay: i * 280 + 600,
+        loop: true
+      });
+    }
+  }
+
+  window.addEventListener('load', () => { if(window._rebindCursor) window._rebindCursor(); });
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
